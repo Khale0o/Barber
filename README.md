@@ -4,6 +4,10 @@ An Arabic desktop checkout and staff accounting app for barbershops. The cashier
 
 The Windows application stores invoices in SQLite, generates PDF receipts and maintains a separate account for each barber. The [web branch](https://github.com/Khale0o/Barber/tree/web-release) adapts the original Flutter app for browser storage.
 
+[Open Salon Pro](https://salon-pro-khaled.vercel.app/)
+
+The web version runs the Flutter screens with a local SQLite workspace. Use the prefilled local sign-in to start. Each browser profile has its own records. Use test data only. File backup and restore require the Windows app.
+
 ## Implementation
 
 - [Screens](lib/screens) group checkout, invoice history, reporting and staff management.
