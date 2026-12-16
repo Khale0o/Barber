@@ -1,11 +1,11 @@
 {
-    "name": "barber",
+    "name": "Salon Pro | صالون برو",
     "short_name": "barber",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Arabic barbershop invoicing, service management and staff accounting with local SQLite storage.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
