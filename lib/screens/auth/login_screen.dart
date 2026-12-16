@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/app_brand.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../repositories/auth_repository.dart';
 import '../dashboard/dashboard_screen.dart';
@@ -15,8 +16,8 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _usernameController = TextEditingController();
-  final _passwordController = TextEditingController();
+  final _usernameController = TextEditingController(text: AppConstants.defaultUsername);
+  final _passwordController = TextEditingController(text: AppConstants.defaultPassword);
 
   bool _isLoading = false;
   bool _obscurePassword = true;
@@ -106,12 +107,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        AppBrand.subtitle,
+                        'تُحفظ البيانات على هذا المتصفح فقط. اضغط دخول لفتح مساحة العمل المحلية. استخدم بيانات للتجربة فقط.',
                         textAlign: TextAlign.center,
                         style: AppTextStyles.secondary(context),
                       ),
                       const SizedBox(height: 28),
                       TextFormField(
+                        readOnly: true,
                         controller: _usernameController,
                         textInputAction: TextInputAction.next,
                         decoration: const InputDecoration(
@@ -127,6 +129,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 16),
                       TextFormField(
+                        readOnly: true,
                         controller: _passwordController,
                         obscureText: _obscurePassword,
                         textInputAction: TextInputAction.done,

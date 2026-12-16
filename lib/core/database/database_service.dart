@@ -1,6 +1,5 @@
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:sqflite_common/sqlite_api.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
 import '../constants/app_constants.dart';
 
@@ -18,17 +17,10 @@ class DatabaseService {
   }
 
   Future<Database> initialize() async {
-    sqfliteFfiInit();
-    databaseFactory = databaseFactoryFfi;
-
-    final supportDirectory = await getApplicationSupportDirectory();
-    final databasePath = p.join(
-      supportDirectory.path,
-      AppConstants.databaseName,
-    );
+    const databasePath = AppConstants.databaseName;
     _databasePath = databasePath;
 
-    _database = await databaseFactory.openDatabase(
+    _database = await databaseFactoryFfiWeb.openDatabase(
       databasePath,
       options: OpenDatabaseOptions(
         version: 1,
@@ -51,9 +43,7 @@ class DatabaseService {
       return _databasePath!;
     }
 
-    final supportDirectory = await getApplicationSupportDirectory();
-    _databasePath = p.join(supportDirectory.path, AppConstants.databaseName);
-    return _databasePath!;
+    return AppConstants.databaseName;
   }
 
   Future<void> close() async {

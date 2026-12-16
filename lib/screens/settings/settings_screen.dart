@@ -180,11 +180,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     onSave: _saveSettings,
                   ),
                   const SizedBox(height: 16),
-                  _BackupCard(
-                    isBusy: _isBusy,
-                    onExport: _exportBackup,
-                    onRestore: _restoreBackup,
-                  ),
+                  const Text('قاعدة البيانات محلية في المتصفح. النسخ الاحتياطي للملفات متاح على الكمبيوتر.'),
                   const SizedBox(height: 16),
                   const _AppInfoCard(),
                 ],

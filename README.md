@@ -2,9 +2,7 @@
 
 An Arabic desktop checkout and staff accounting app for barbershops. The cashier selects services and a barber, applies a discount and records the payment method. The owner can review invoices, sales and staff statements.
 
-[Try the checkout demo](https://khaledshrief.vercel.app/demos/barber/)
-
-The web demo runs with sample staff and prices. Receipts stay in browser storage. The native Flutter app uses SQLite and includes additional reports, staff advances and deductions, backups and PDF invoice previews.
+This browser branch runs the Flutter app with a local SQLite database in IndexedDB. Sign in using the prefilled local account. Each browser profile has its own workspace. Use test records only. Browser storage can be cleared and desktop file backups are unavailable.
 
 ## Implementation
 
@@ -12,6 +10,6 @@ The web demo runs with sample staff and prices. Receipts stay in browser storage
 - [Repositories](lib/repositories) handle database queries for invoices, services and individual staff accounts.
 - [Services](lib/services) handle backups and PDF generation. Provider connects the application state to Flutter widgets.
 
-## Run on Windows
+## Browser build
 
-With Flutter desktop support and a compatible Dart 3.10.4+ SDK, run `flutter pub get` followed by `flutter run -d windows`. Use a test database when exploring staff statements or backup restoration.
+From the repository root run `flutter pub get`, `dart run sqflite_common_ffi_web:setup` and `flutter run -d chrome`. The release script is `bash tool/build_web.sh`. Publish only `build/web`.

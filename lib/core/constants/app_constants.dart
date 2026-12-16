@@ -3,12 +3,12 @@ class AppConstants {
 
   static const databaseName = 'barber_cashier.db';
 
-  static const defaultUsername = 'admin';
-  static const defaultPassword = 'admin123';
+  static const defaultUsername = 'local';
+  static const defaultPassword = 'salon-web';
   static const defaultRole = 'owner';
 
   static const defaultShopName = 'صالون الرجولة';
-  static const defaultShopPhone = '01000000000';
-  static const defaultShopAddress = 'العنوان هنا';
+  static const defaultShopPhone = '';
+  static const defaultShopAddress = '';
   static const defaultInvoiceFooter = 'شكرًا لزيارتكم';
 }
