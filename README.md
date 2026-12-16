@@ -2,9 +2,7 @@
 
 An Arabic desktop checkout and staff accounting app for barbershops. The cashier selects services and a barber, applies a discount and records the payment method. The owner can review invoices, sales and staff statements.
 
-[Try the checkout demo](https://khaledshrief.vercel.app/demos/barber/)
-
-The web demo runs with sample staff and prices. Receipts stay in browser storage. The native Flutter app uses SQLite and includes additional reports, staff advances and deductions, backups and PDF invoice previews.
+The Windows application stores invoices in SQLite, generates PDF receipts and maintains a separate account for each barber. The [web branch](https://github.com/Khale0o/Barber/tree/web-release) adapts the original Flutter app for browser storage.
 
 ## Implementation
 
